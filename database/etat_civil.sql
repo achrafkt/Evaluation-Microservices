@@ -1,0 +1,82 @@
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+DROP TABLE IF EXISTS `femme`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `femme` (
+  `date_naissance` date DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `adresse` varchar(255) DEFAULT NULL,
+  `nom` varchar(255) NOT NULL,
+  `prenom` varchar(255) NOT NULL,
+  `telephone` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+LOCK TABLES `femme` WRITE;
+/*!40000 ALTER TABLE `femme` DISABLE KEYS */;
+INSERT INTO `femme` VALUES ('1968-04-12',1,'Casablanca','RAMI','SALIMA','0661111101'),('1972-07-03',2,'Rabat','ALI','AMAL','0661111102'),('1978-01-25',3,'Fès','ALAOUI','WAFA','0661111103'),('1966-11-09',4,'Marrakech','ALAMI','KARIMA','0661111104'),('1950-02-17',5,'Tanger','BENNIS','NADIA','0661111105'),('1980-05-30',6,'Agadir','ZAHRA','FATIMA','0661111106'),('1982-09-14',7,'Meknès','SAIDI','HIND','0661111107'),('1985-12-01',8,'Oujda','CHAOUI','LAILA','0661111108'),('1975-03-22',9,'Kénitra','FASSI','SANAA','0661111109'),('1990-08-08',10,'Tétouan','KABBAJ','MERIEM','0661111110');
+/*!40000 ALTER TABLE `femme` ENABLE KEYS */;
+UNLOCK TABLES;
+DROP TABLE IF EXISTS `homme`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `homme` (
+  `date_naissance` date DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `adresse` varchar(255) DEFAULT NULL,
+  `nom` varchar(255) NOT NULL,
+  `prenom` varchar(255) NOT NULL,
+  `telephone` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+LOCK TABLES `homme` WRITE;
+/*!40000 ALTER TABLE `homme` DISABLE KEYS */;
+INSERT INTO `homme` VALUES ('1960-06-15',1,'Casablanca','SAFI','SAID','0662222201'),('1962-10-02',2,'Rabat','ALAOUI','YOUSSEF','0662222202'),('1970-04-21',3,'Fès','BENANI','KARIM','0662222203'),('1972-01-11',4,'Tanger','TAZI','OMAR','0662222204'),('1980-07-07',5,'Agadir','IDRISSI','HASSAN','0662222205');
+/*!40000 ALTER TABLE `homme` ENABLE KEYS */;
+UNLOCK TABLES;
+DROP TABLE IF EXISTS `mariage`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `mariage` (
+  `date_debut` date NOT NULL,
+  `date_fin` date DEFAULT NULL,
+  `femme_id` int NOT NULL,
+  `homme_id` int NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nbr_enfant` int DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `FKrd6bpu1y9od29915187hmfse2` (`femme_id`),
+  KEY `FK4xwli0137al3tvsqjlbgh6qgw` (`homme_id`),
+  CONSTRAINT `FK4xwli0137al3tvsqjlbgh6qgw` FOREIGN KEY (`homme_id`) REFERENCES `homme` (`id`),
+  CONSTRAINT `FKrd6bpu1y9od29915187hmfse2` FOREIGN KEY (`femme_id`) REFERENCES `femme` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+LOCK TABLES `mariage` WRITE;
+/*!40000 ALTER TABLE `mariage` DISABLE KEYS */;
+INSERT INTO `mariage` VALUES ('1989-09-03','1990-09-03',4,1,1,0),('1990-09-03',NULL,1,1,2,4),('1995-09-03',NULL,2,1,3,2),('2000-11-04',NULL,3,1,4,3),('1975-05-10','1991-06-01',5,2,5,2),('1992-01-15',NULL,4,2,6,2),('1993-03-12',NULL,5,3,7,1),('2005-06-20',NULL,6,3,8,1),('2001-04-10',NULL,9,4,9,3),('2008-02-01','2012-03-01',8,4,10,0),('2008-07-01',NULL,7,4,11,2),('2013-05-05',NULL,8,5,12,1),('2015-02-14',NULL,10,5,13,2);
+/*!40000 ALTER TABLE `mariage` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 练习 2 模块：Gestion de projets -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ma.projet</groupId>
+        <artifactId>evaluation-hibernate</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>exercice2-gestion-projets</artifactId>
+    <name>Exercice 2 - Gestion de projets</name>
+
+    <build>
+        <plugins>
+            <!-- mvn exec:java 运行主测试程序 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>ma.projet.test.TestGestionProjets</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
